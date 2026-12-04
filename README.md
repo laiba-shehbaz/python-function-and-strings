@@ -6,6 +6,8 @@
 <p align="center"><b>PSEB DEPLOY: Python, Django & AI Bootcamp · Week 2 – Class 1</b><br>
 Lab assessment: refactor into functions · write <code>pytest</code> tests · normal + boundary + invalid cases</p>
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Preview-16a34a?style=for-the-badge&logo=githubpages&logoColor=white)](https://laiba-shehbaz.github.io/python-function-and-strings/preview.html)
+
 ---
 
 ## Table of contents
