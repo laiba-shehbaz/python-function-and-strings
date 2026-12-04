@@ -1,12 +1,3 @@
-"""
-PSEB DEPLOY: Python, Django & AI Bootcamp
-Lecture: Week 2 - Class 1 | Topic: Python Functions Fundamentals
-Author: Waleed Shehbaz (@waleedshehbazdev)
-Key concepts: functions, parameters, arguments, defaults, print vs return,
-scope, *args, **kwargs, validation, reusable function design.
-"""
-
-
 def print_banner() -> None:
     """Display the bootcamp welcome banner."""
     print("=" * 55)
@@ -15,9 +6,16 @@ def print_banner() -> None:
     print("=" * 55)
 
 
+def build_greeting(name: str, city: str = "Sahiwal") -> str:
+    """Build a welcome message. Args: name and optional city. Returns: message text."""
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("Name must be a non-empty string.")
+    return f"Welcome {name.strip()}! Greetings from {city}."
+
+
 def greet_student(name: str, city: str = "Sahiwal") -> None:
     """Display a welcome message. Args: name and optional city. Returns: None."""
-    print(f"Welcome {name}! Greetings from {city}.")
+    print(build_greeting(name, city))
 
 
 def calculate_percentage(obtained_marks: float, total_marks: float = 1100.0) -> float:
@@ -62,12 +60,21 @@ def calculate_total_expenses(*amounts: float) -> float:
     return sum(amounts)
 
 
+def format_student_profile(student_id: int, name: str, **extra_details: object) -> str:
+    """Build a profile text. Args: ID, name, and extra keyword metadata. Returns: text."""
+    if not isinstance(student_id, int) or isinstance(student_id, bool) or student_id <= 0:
+        raise ValueError("Student ID must be a positive integer.")
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("Name must be a non-empty string.")
+    lines = [f"Student ID: {student_id}", f"Name: {name}"]
+    for key, value in extra_details.items():
+        lines.append(f"{key.replace('_', ' ').title()}: {value}")
+    return "\n".join(lines)
+
+
 def register_student(student_id: int, name: str, **extra_details: object) -> None:
     """Display a student profile. Args: ID, name, and extra keyword metadata. Returns: None."""
-    print(f"Student ID: {student_id}")
-    print(f"Name: {name}")
-    for key, value in extra_details.items():
-        print(f"{key.replace('_', ' ').title()}: {value}")
+    print(format_student_profile(student_id, name, **extra_details))
 
 
 def apply_canteen_discount(bill_amount: float, is_student: bool = True) -> float:
@@ -90,13 +97,20 @@ def calculate_student_bill(price: float, quantity: int) -> float:
     return price * quantity
 
 
+def format_student_bill(name: str, total: float) -> str:
+    """Build a bill text. Args: student name and total amount. Returns: text."""
+    if total < 0:
+        raise ValueError("Total bill cannot be negative.")
+    return f"Student: {name}\nTotal Bill: PKR {total:,.2f}"
+
+
 def display_student_bill(name: str, total: float) -> None:
     """Print a student bill. Args: student name and total amount. Returns: None."""
-    print(f"Student: {name}")
-    print(f"Total Bill: PKR {total:,.2f}")
+    print(format_student_bill(name, total))
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Run the functions lecture demonstrations."""
     print_banner()
     print("\n--- Student Greetings ---")
     greet_student("Ali")
@@ -134,3 +148,7 @@ if __name__ == "__main__":
     print("\n--- Single Responsibility Function Design ---")
     display_student_bill(get_student_name(), calculate_student_bill(250, 3))
     print("\nFUNCTIONS LECTURE COMPLETED")
+
+
+if __name__ == "__main__":
+    main()
