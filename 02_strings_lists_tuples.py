@@ -1,25 +1,23 @@
-"""
-PSEB DEPLOY: Python, Django & AI Bootcamp
-Lecture: Week 2 - Class 1 | Topic: Strings, Lists & Tuples
-Author: Waleed Shehbaz (@waleedshehbazdev)
-Key concepts: quotes, indexing, slicing, immutability, f-strings,
-string cleaning, split/join, lists, list methods, comprehension, tuples, unpacking.
-"""
+def _require_text(value: object) -> str:
+    """Raise TypeError unless value is a string; return it unchanged."""
+    if not isinstance(value, str):
+        raise TypeError("Expected a string.")
+    return value
 
 
 def clean_user_input(raw_text: str) -> str:
     """Trim surrounding whitespace. Args: raw text. Returns: cleaned text."""
-    return raw_text.strip()
+    return _require_text(raw_text).strip()
 
 
 def clean_email(raw_email: str) -> str:
     """Normalize an email. Args: raw email. Returns: lowercase trimmed email."""
-    return raw_email.strip().lower()
+    return _require_text(raw_email).strip().lower()
 
 
 def clean_phone_number(raw_phone: str) -> str:
     """Format Pakistani mobile numbers. Args: local or 92-prefixed number. Returns: +92 format."""
-    digits = "".join(character for character in raw_phone if character.isdigit())
+    digits = "".join(character for character in _require_text(raw_phone) if character.isdigit())
     if digits.startswith("0092"):
         digits = digits[2:]
     if digits.startswith("92") and len(digits) == 12:
@@ -31,6 +29,39 @@ def clean_phone_number(raw_phone: str) -> str:
     if len(local) != 10 or not local.startswith("3"):
         raise ValueError("Enter a valid Pakistani mobile number.")
     return f"+92 {local[:3]} {local[3:]}"
+
+
+def parse_skills(csv_skills: str) -> list[str]:
+    """Split a comma-separated string into trimmed skills, ignoring empty items."""
+    parts = (skill.strip() for skill in _require_text(csv_skills).split(","))
+    return [skill for skill in parts if skill]
+
+
+def join_skills(skills: list[str], separator: str = " | ") -> str:
+    """Join skills with a separator. Returns an empty string for an empty list."""
+    return separator.join(skills)
+
+
+def calculate_average(values: list[float]) -> float:
+    """Return the arithmetic mean. Raises ValueError for an empty list."""
+    if not values:
+        raise ValueError("Cannot average an empty list.")
+    return sum(values) / len(values)
+
+
+def filter_at_least(values: list[float], threshold: float = 80) -> list[float]:
+    """Return values greater than or equal to threshold (list comprehension)."""
+    return [value for value in values if value >= threshold]
+
+
+def square_numbers(numbers: list[float]) -> list[float]:
+    """Return the square of each number (list comprehension)."""
+    return [number ** 2 for number in numbers]
+
+
+def format_record_row(name: str, marks: int, city: str) -> str:
+    """Format one (name, marks, city) tuple as an aligned table row."""
+    return f"Name: {name:<10} | Marks: {marks:<4} | City: {city}"
 
 
 def main() -> None:
@@ -90,9 +121,9 @@ Our campus is in Sahiwal."""
 
     print("\n--- split() and join() ---")
     csv_skills = "Python, Django, HTML, CSS, JavaScript"
-    skills = [skill.strip() for skill in csv_skills.split(",")]
+    skills = parse_skills(csv_skills)
     print("List:", skills)
-    print("Joined:", " | ".join(skills))
+    print("Joined:", join_skills(skills))
 
     print("\n" + "=" * 55)
     print("             PYTHON LISTS")
@@ -118,15 +149,15 @@ Our campus is in Sahiwal."""
 
     print("\n--- List Comprehension ---")
     numbers = [1, 2, 3, 4, 5, 6]
-    squares = [number ** 2 for number in numbers]
-    high_marks = [mark for mark in marks if mark >= 80]
+    squares = square_numbers(numbers)
+    high_marks = filter_at_least(marks, 80)
     print("Squares:", squares)
     print("Marks >= 80:", high_marks)
 
     print("\n--- Student Marks Example ---")
     student_marks = [750, 820, 900, 670, 950]
     print("Total:", f"{sum(student_marks):,}")
-    print("Average:", f"{sum(student_marks) / len(student_marks):.2f}")
+    print("Average:", f"{calculate_average(student_marks):.2f}")
     student_marks.sort()
     print("Sorted marks:", student_marks)
 
@@ -159,7 +190,7 @@ Our campus is in Sahiwal."""
         ("Ahmed", 780, "Multan"),
     ]
     for record_name, record_marks, record_city in student_records:
-        print(f"Name: {record_name:<10} | Marks: {record_marks:<4} | City: {record_city}")
+        print(format_record_row(record_name, record_marks, record_city))
 
     print("\nSTRINGS, LISTS & TUPLES LECTURE COMPLETED")
 
