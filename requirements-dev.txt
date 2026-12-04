@@ -1,0 +1,3 @@
+# Only needed to regenerate the README visuals (python docs/generate_assets.py)
+pytest>=7.0
+matplotlib>=3.7

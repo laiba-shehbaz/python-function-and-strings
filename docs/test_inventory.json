@@ -1,0 +1,28 @@
+{
+ "test_functions_fundamentals.py": {
+  "boundary": 18,
+  "total": 67,
+  "invalid": 26,
+  "normal": 14,
+  "behaviour": 9
+ },
+ "test_practice_challenges.py": {
+  "boundary": 41,
+  "total": 165,
+  "invalid": 92,
+  "normal": 28,
+  "behaviour": 4
+ },
+ "test_strings_lists_tuples.py": {
+  "boundary": 27,
+  "total": 65,
+  "invalid": 21,
+  "normal": 15,
+  "behaviour": 2
+ },
+ "_totals": {
+  "tests": 297,
+  "passed": 297,
+  "functions": 139
+ }
+}

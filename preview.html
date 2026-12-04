@@ -1,0 +1,1190 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assessment Preview – Python Functions & Strings</title><style>
+:root{--bg:#f8fafc;--fg:#0f172a;--card:#fff;--line:#e2e8f0;--mut:#64748b;--code:#0f172a;--codefg:#e2e8f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--card:#111c33;--line:#1e293b;--mut:#94a3b8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#0B1F3A,#12305A);color:#fff;padding:36px 20px}header div,main{max-width:1000px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:28px}header p{margin:0;color:#5eead4}main{padding:20px}
+h2{margin:32px 0 12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.card h3{margin:0;font-size:13px;color:var(--mut)}.big{font-size:34px;font-weight:700;margin:4px 0}
+ul.chk{list-style:none;padding:0;margin:0;display:grid;gap:10px}ul.chk li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.tick{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}.done .tick{background:#16a34a}.todo .tick{background:#d97706}
+.mut{color:var(--mut)}.note{background:#fef3c7;color:#78350f;border-left:4px solid #d97706;padding:10px 14px;border-radius:6px;margin:16px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0}summary{cursor:pointer;padding:10px 14px;font-weight:600}
+pre{margin:0;padding:14px;background:var(--code);color:var(--codefg);overflow:auto;max-height:480px;font-size:12.5px;border-radius:0 0 8px 8px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.bar input,.bar select{padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}.bar input{flex:1;min-width:180px}
+.tw{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}th{position:sticky;top:0;background:var(--card)}.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.ok{color:#16a34a;font-weight:700}.b{padding:2px 8px;border-radius:99px;font-size:11px;color:#fff}.normal{background:#16a34a}.boundary{background:#d97706}.invalid{background:#dc2626}.behaviour{background:#64748b}
+</style></head><body>
+<header><div><h1>Assessment Preview: Python Functions, Strings, Lists &amp; Tuples</h1><p>PSEB DEPLOY · Week 2 – Class 1 · Lab checklist: functions → tests → normal/boundary/invalid → pytest → GitHub</p></div></header>
+<main>
+<h2>Lab checklist</h2><ul class="chk"><li class="done"><span class="tick">✔</span><div><b>Move logic into functions</b><br><span class="mut">01 &amp; 02 refactored (main() + pure helpers); 03 implements all 19 README challenges as functions.</span></div></li><li class="done"><span class="tick">✔</span><div><b>Create test_*.py</b><br><span class="mut">3 files in tests/: test_functions_fundamentals.py, test_strings_lists_tuples.py, test_practice_challenges.py.</span></div></li><li class="done"><span class="tick">✔</span><div><b>Normal + boundary + invalid</b><br><span class="mut">Every function has all three categories; 57 normal, 86 boundary, 139 invalid, 15 behaviour items.</span></div></li><li class="todo"><span class="tick">!</span><div><b>pytest -v all green, push to GitHub</b><br><span class="mut">Suite passes in sandbox stand-in runner (297/297). Real <code>pytest -v</code> run and <code>git push</code> must be done by the student.</span></div></li></ul>
+<div class="note"><b>Honest note:</b> real <code>pytest</code> could not be installed in the sandbox (no network). The results below come from a stand-in runner supporting only parametrize/raises/approx/capsys. Run <code>pytest -v</code> on your machine before submitting.</div>
+<h2>Test summary</h2><div class="cards">
+<div class="card"><h3>TOTAL TEST ITEMS</h3><p class="big">297</p><p>297 passed · 0 failed</p></div>
+<div class="card"><h3>01 functions</h3><p class="big">67</p><p>normal 14 · boundary 18 · invalid 26 · other 9</p></div><div class="card"><h3>02 strings/lists/tuples</h3><p class="big">65</p><p>normal 15 · boundary 27 · invalid 21 · other 2</p></div><div class="card"><h3>03 practice challenges</h3><p class="big">165</p><p>normal 28 · boundary 41 · invalid 92 · other 4</p></div></div>
+<h2>Program output (captured live)</h2><details><summary>▶ python 01_functions_fundamentals.py</summary><pre>=======================================================
+       PSEB DEPLOY - PYTHON BOOTCAMP
+       Functions &amp; Programming Fundamentals
+=======================================================
+
+--- Student Greetings ---
+Welcome Ali! Greetings from Sahiwal.
+Welcome Ahmed! Greetings from Lahore.
+
+--- Matric / FSc Result ---
+Obtained Marks: 950/1100
+Percentage: 86.36%
+Grade: A-1
+
+--- print() vs return ---
+Returned value reused in another calculation: A-1
+
+--- Local vs Global Scope ---
+Campus: Sahiwal Campus
+Classroom: Python Lab
+
+--- Student Monthly Expenses ---
+Total Expenses: PKR 4,800.00
+
+--- Student Registration (**kwargs) ---
+Student ID: 101
+Name: Muhammad Ali
+City: Sahiwal
+Course: Python
+University: University of Sahiwal
+
+--- Campus Canteen Bill ---
+Original: PKR 1,200.00
+Student Discount: 10%
+Final: PKR 1,080.00
+
+--- Single Responsibility Function Design ---
+Student: Ahmed Khan
+Total Bill: PKR 750.00
+
+FUNCTIONS LECTURE COMPLETED
+</pre></details><details><summary>▶ python 02_strings_lists_tuples.py</summary><pre>=======================================================
+             PYTHON STRINGS
+=======================================================
+Ali
+Python Programming
+Welcome to PSEB DEPLOY.
+Today we are learning Python fundamentals.
+Our campus is in Sahiwal.
+
+--- String Indexing ---
+First character: P
+Last character: n
+
+--- String Slicing ---
+First four: Prog
+From index four: ramming
+Every second: Pormig
+Reversed: gnimmargorP
+
+--- String Immutability ---
+Original: Sahiwal
+New string: Xahiwal
+
+--- Formatted Strings ---
+Student Name        : Muhammad Ali
+Obtained Marks      : 950.00
+Total Marks         : 1,100.00
+Percentage          : 86.4%
+
+--- Defensive Input Cleaning ---
+Original: &#x27;   mUHAMMAD aLI   &#x27;
+Clean title: Muhammad Ali
+Clean email: student@gmail.com
+Phone: +92 300 1234567
+Phone with country code: +92 300 1234567
+
+--- split() and join() ---
+List: [&#x27;Python&#x27;, &#x27;Django&#x27;, &#x27;HTML&#x27;, &#x27;CSS&#x27;, &#x27;JavaScript&#x27;]
+Joined: Python | Django | HTML | CSS | JavaScript
+
+=======================================================
+             PYTHON LISTS
+=======================================================
+Students: [&#x27;Ali&#x27;, &#x27;Ahmed&#x27;, &#x27;Sara&#x27;, &#x27;Ayesha&#x27;]
+First: Ali | Last: Ayesha
+After update, append, insert: [&#x27;Ali&#x27;, &#x27;Fatima&#x27;, &#x27;Usman&#x27;, &#x27;Sara&#x27;, &#x27;Ayesha&#x27;, &#x27;Hassan&#x27;]
+Removed with pop: Hassan
+Remaining: [&#x27;Ali&#x27;, &#x27;Fatima&#x27;, &#x27;Usman&#x27;, &#x27;Ayesha&#x27;] | Count: 4
+
+--- List Slicing and Looping ---
+First three: [85, 90, 78]
+Last two: [92, 88]
+Student 1: 85
+Student 2: 90
+Student 3: 78
+Student 4: 92
+Student 5: 88
+
+--- List Comprehension ---
+Squares: [1, 4, 9, 16, 25, 36]
+Marks &gt;= 80: [85, 90, 92, 88]
+
+--- Student Marks Example ---
+Total: 4,090
+Average: 818.00
+Sorted marks: [670, 750, 820, 900, 950]
+
+=======================================================
+             PYTHON TUPLES
+=======================================================
+Profile: (&#x27;Ali&#x27;, 21, &#x27;Sahiwal&#x27;, &#x27;Computer Science&#x27;)
+Name: Ali | Age: 21 | City: Sahiwal
+Single-item tuple: (&#x27;Python&#x27;,)
+
+--- Tuple Unpacking ---
+Name: Ahmed | Age: 22 | City: Sahiwal
+
+--- List vs Tuple ---
+Updated list: [&#x27;Advanced Python&#x27;, &#x27;Django&#x27;, &#x27;AI&#x27;]
+Tuple: (&#x27;Python&#x27;, &#x27;Django&#x27;, &#x27;AI&#x27;)
+
+--- Student Records: List of Tuples ---
+Name: Ali        | Marks: 850  | City: Sahiwal
+Name: Sara       | Marks: 920  | City: Lahore
+Name: Ahmed      | Marks: 780  | City: Multan
+
+STRINGS, LISTS &amp; TUPLES LECTURE COMPLETED
+</pre></details><details><summary>▶ python 03_practice_challenges.py</summary><pre>=== FUNCTIONS ===
+F1 Rectangle area 8 x 5 : 40
+F2 950/1100 percentage  : 86.36%
+F3 Bill [500, 250, 250] : {&#x27;subtotal&#x27;: 1000, &#x27;discount&#x27;: 100.0, &#x27;total&#x27;: 900.0}
+F4 Expenses             : {&#x27;count&#x27;: 4, &#x27;total&#x27;: 4800, &#x27;average&#x27;: 1200.0, &#x27;highest&#x27;: 2500}
+F5 Profile              : {&#x27;student_id&#x27;: 101, &#x27;name&#x27;: &#x27;Ali&#x27;, &#x27;city&#x27;: &#x27;Sahiwal&#x27;}
+
+=== STRINGS ===
+S1 Clean name : &#x27;Muhammad Ali&#x27;
+S2 Email      : student@gmail.com
+S3 First four : Prog
+S4 Reversed   : ilA dammahuM
+S5 Phone      : +92 300 1234567
+
+=== LISTS ===
+L1 Created : [&#x27;Ali&#x27;, &#x27;Ahmed&#x27;, &#x27;Sara&#x27;, &#x27;Ayesha&#x27;, &#x27;Hassan&#x27;]
+L2 Edited  : [&#x27;Ali&#x27;, &#x27;Usman&#x27;, &#x27;Ayesha&#x27;, &#x27;Hassan&#x27;, &#x27;Fatima&#x27;]
+L3 Average : 86.6
+L4 &gt;= 80   : [85, 90, 92, 88]
+
+=== TUPLES ===
+T1 Created  : (&#x27;Ali&#x27;, 21, &#x27;Sahiwal&#x27;, &#x27;Computer Science&#x27;)
+T2 Index 2  : Sahiwal
+T3 Unpacked : {&#x27;name&#x27;: &#x27;Ali&#x27;, &#x27;age&#x27;: 21, &#x27;city&#x27;: &#x27;Sahiwal&#x27;, &#x27;course&#x27;: &#x27;Computer Science&#x27;}
+T4 Modify   : &#x27;tuple&#x27; object does not support item assignment
+T5 Records  : [(&#x27;Ali&#x27;, 850, &#x27;Sahiwal&#x27;), (&#x27;Sara&#x27;, 920, &#x27;Lahore&#x27;)]
+
+PRACTICE CHALLENGES COMPLETED
+</pre></details>
+<h2>All 297 test items</h2>
+<div class="bar"><input id="q" placeholder="Search test name…"><select id="f"><option value="">All modules</option><option>test_functions_fundamentals.py</option><option>test_strings_lists_tuples.py</option><option>test_practice_challenges.py</option></select>
+<select id="c"><option value="">All categories</option><option>normal</option><option>boundary</option><option>invalid</option><option>behaviour</option></select><span class="mut" id="n"></span></div>
+<div class="tw"><table><thead><tr><th>#</th><th>Module</th><th>Test</th><th>Category</th><th>Result</th></tr></thead><tbody id="tb"><tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>1</td><td>functions_fundamentals</td><td class="mono">test_apply_canteen_discount_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>2</td><td>functions_fundamentals</td><td class="mono">test_apply_canteen_discount_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>3</td><td>functions_fundamentals</td><td class="mono">test_apply_canteen_discount_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>4</td><td>functions_fundamentals</td><td class="mono">test_build_greeting_boundary_trims_name</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>5</td><td>functions_fundamentals</td><td class="mono">test_build_greeting_invalid[&#x27;&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>6</td><td>functions_fundamentals</td><td class="mono">test_build_greeting_invalid[&#x27;   &#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>7</td><td>functions_fundamentals</td><td class="mono">test_build_greeting_invalid[None]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>8</td><td>functions_fundamentals</td><td class="mono">test_build_greeting_invalid[42]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>9</td><td>functions_fundamentals</td><td class="mono">test_build_greeting_normal_and_default_city</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>10</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_boundary[0-1100-0.0]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>11</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_boundary[1100-1100-100.0]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>12</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_boundary[0.5-1100-0.045454545454545456]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="behaviour"><td>13</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_default_total_is_1100</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>14</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_invalid_type</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>15</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_invalid_values[-1-1100]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>16</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_invalid_values[1101-1100]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>17</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_invalid_values[50-0]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>18</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_invalid_values[50--10]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>19</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_normal[950-1100-86.3636363636]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>20</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_normal[550-1100-50.0]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>21</td><td>functions_fundamentals</td><td class="mono">test_calculate_percentage_normal[45-50-90.0]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>22</td><td>functions_fundamentals</td><td class="mono">test_calculate_student_bill_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>23</td><td>functions_fundamentals</td><td class="mono">test_calculate_student_bill_invalid_type</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>24</td><td>functions_fundamentals</td><td class="mono">test_calculate_student_bill_invalid_values[-1-3]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>25</td><td>functions_fundamentals</td><td class="mono">test_calculate_student_bill_invalid_values[250--1]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>26</td><td>functions_fundamentals</td><td class="mono">test_calculate_student_bill_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>27</td><td>functions_fundamentals</td><td class="mono">test_calculate_total_expenses_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>28</td><td>functions_fundamentals</td><td class="mono">test_calculate_total_expenses_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>29</td><td>functions_fundamentals</td><td class="mono">test_calculate_total_expenses_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="behaviour"><td>30</td><td>functions_fundamentals</td><td class="mono">test_display_student_bill_prints</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>31</td><td>functions_fundamentals</td><td class="mono">test_format_student_bill_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>32</td><td>functions_fundamentals</td><td class="mono">test_format_student_bill_normal_and_boundary</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>33</td><td>functions_fundamentals</td><td class="mono">test_format_student_profile_boundary_no_extras</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>34</td><td>functions_fundamentals</td><td class="mono">test_format_student_profile_invalid[0-&#x27;Ali&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>35</td><td>functions_fundamentals</td><td class="mono">test_format_student_profile_invalid[-5-&#x27;Ali&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>36</td><td>functions_fundamentals</td><td class="mono">test_format_student_profile_invalid[&#x27;1&#x27;-&#x27;Ali&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>37</td><td>functions_fundamentals</td><td class="mono">test_format_student_profile_invalid[True-&#x27;Ali&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>38</td><td>functions_fundamentals</td><td class="mono">test_format_student_profile_invalid[1-&#x27;&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>39</td><td>functions_fundamentals</td><td class="mono">test_format_student_profile_invalid[1-&#x27;  &#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>40</td><td>functions_fundamentals</td><td class="mono">test_format_student_profile_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>41</td><td>functions_fundamentals</td><td class="mono">test_get_grade_boundary[100-&#x27;A-1&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>42</td><td>functions_fundamentals</td><td class="mono">test_get_grade_boundary[80-&#x27;A-1&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>43</td><td>functions_fundamentals</td><td class="mono">test_get_grade_boundary[79.99-&#x27;A&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>44</td><td>functions_fundamentals</td><td class="mono">test_get_grade_boundary[70-&#x27;A&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>45</td><td>functions_fundamentals</td><td class="mono">test_get_grade_boundary[69.99-&#x27;B&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>46</td><td>functions_fundamentals</td><td class="mono">test_get_grade_boundary[60-&#x27;B&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>47</td><td>functions_fundamentals</td><td class="mono">test_get_grade_boundary[59.99-&#x27;C&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>48</td><td>functions_fundamentals</td><td class="mono">test_get_grade_boundary[50-&#x27;C&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>49</td><td>functions_fundamentals</td><td class="mono">test_get_grade_boundary[49.99-&#x27;F&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="boundary"><td>50</td><td>functions_fundamentals</td><td class="mono">test_get_grade_boundary[0-&#x27;F&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>51</td><td>functions_fundamentals</td><td class="mono">test_get_grade_invalid_range[-0.01]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>52</td><td>functions_fundamentals</td><td class="mono">test_get_grade_invalid_range[100.01]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>53</td><td>functions_fundamentals</td><td class="mono">test_get_grade_invalid_range[-50]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>54</td><td>functions_fundamentals</td><td class="mono">test_get_grade_invalid_range[1000]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="invalid"><td>55</td><td>functions_fundamentals</td><td class="mono">test_get_grade_invalid_type</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>56</td><td>functions_fundamentals</td><td class="mono">test_get_grade_normal[95-&#x27;A-1&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>57</td><td>functions_fundamentals</td><td class="mono">test_get_grade_normal[75-&#x27;A&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>58</td><td>functions_fundamentals</td><td class="mono">test_get_grade_normal[65-&#x27;B&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>59</td><td>functions_fundamentals</td><td class="mono">test_get_grade_normal[55-&#x27;C&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="normal"><td>60</td><td>functions_fundamentals</td><td class="mono">test_get_grade_normal[20-&#x27;F&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="behaviour"><td>61</td><td>functions_fundamentals</td><td class="mono">test_get_student_name_returns_value</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="behaviour"><td>62</td><td>functions_fundamentals</td><td class="mono">test_greet_student_prints_and_returns_none</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="behaviour"><td>63</td><td>functions_fundamentals</td><td class="mono">test_local_variable_is_not_visible_outside_function</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="behaviour"><td>64</td><td>functions_fundamentals</td><td class="mono">test_main_runs_end_to_end</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="behaviour"><td>65</td><td>functions_fundamentals</td><td class="mono">test_print_banner_prints_three_framed_lines</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="behaviour"><td>66</td><td>functions_fundamentals</td><td class="mono">test_register_student_prints_profile</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_functions_fundamentals.py" data-c="behaviour"><td>67</td><td>functions_fundamentals</td><td class="mono">test_show_campus_information_uses_global_and_local</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>68</td><td>practice_challenges</td><td class="mono">test_add_student_record_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>69</td><td>practice_challenges</td><td class="mono">test_add_student_record_invalid_type</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>70</td><td>practice_challenges</td><td class="mono">test_add_student_record_invalid_values[&#x27;&#x27;-500-&#x27;X&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>71</td><td>practice_challenges</td><td class="mono">test_add_student_record_invalid_values[&#x27;Ali&#x27;--1-&#x27;X&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>72</td><td>practice_challenges</td><td class="mono">test_add_student_record_invalid_values[&#x27;Ali&#x27;-1101-&#x27;X&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>73</td><td>practice_challenges</td><td class="mono">test_add_student_record_invalid_values[&#x27;Ali&#x27;-500-&#x27;&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>74</td><td>practice_challenges</td><td class="mono">test_add_student_record_invalid_values[&#x27;Ali&#x27;-500.5-&#x27;X&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>75</td><td>practice_challenges</td><td class="mono">test_add_student_record_invalid_values[&#x27;Ali&#x27;-True-&#x27;X&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>76</td><td>practice_challenges</td><td class="mono">test_add_student_record_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>77</td><td>practice_challenges</td><td class="mono">test_add_update_remove_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>78</td><td>practice_challenges</td><td class="mono">test_build_student_profile_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>79</td><td>practice_challenges</td><td class="mono">test_build_student_profile_invalid_type_and_duplicate_keyword</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>80</td><td>practice_challenges</td><td class="mono">test_build_student_profile_invalid_values[0-&#x27;Ali&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>81</td><td>practice_challenges</td><td class="mono">test_build_student_profile_invalid_values[-1-&#x27;Ali&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>82</td><td>practice_challenges</td><td class="mono">test_build_student_profile_invalid_values[1.5-&#x27;Ali&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>83</td><td>practice_challenges</td><td class="mono">test_build_student_profile_invalid_values[True-&#x27;Ali&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>84</td><td>practice_challenges</td><td class="mono">test_build_student_profile_invalid_values[1-&#x27;  &#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>85</td><td>practice_challenges</td><td class="mono">test_build_student_profile_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>86</td><td>practice_challenges</td><td class="mono">test_calculate_average_boundary[[0]-0]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>87</td><td>practice_challenges</td><td class="mono">test_calculate_average_boundary[[100]-100]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>88</td><td>practice_challenges</td><td class="mono">test_calculate_average_boundary[[0, 100]-50]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>89</td><td>practice_challenges</td><td class="mono">test_calculate_average_boundary[[0, 0, 0, 0, 0]-0]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>90</td><td>practice_challenges</td><td class="mono">test_calculate_average_boundary[[100, 100, 100, 100, 100]-100]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>91</td><td>practice_challenges</td><td class="mono">test_calculate_average_invalid_type</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>92</td><td>practice_challenges</td><td class="mono">test_calculate_average_invalid_values[[]]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>93</td><td>practice_challenges</td><td class="mono">test_calculate_average_invalid_values[[101]]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>94</td><td>practice_challenges</td><td class="mono">test_calculate_average_invalid_values[[-1]]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>95</td><td>practice_challenges</td><td class="mono">test_calculate_average_invalid_values[[50, 200]]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>96</td><td>practice_challenges</td><td class="mono">test_calculate_average_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>97</td><td>practice_challenges</td><td class="mono">test_clean_full_name_boundary[&#x27;a&#x27;-&#x27;A&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>98</td><td>practice_challenges</td><td class="mono">test_clean_full_name_boundary[&#x27;\tali\n&#x27;-&#x27;Ali&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>99</td><td>practice_challenges</td><td class="mono">test_clean_full_name_boundary[&#x27;a  b   c&#x27;-&#x27;A B C&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>100</td><td>practice_challenges</td><td class="mono">test_clean_full_name_invalid_types[None]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>101</td><td>practice_challenges</td><td class="mono">test_clean_full_name_invalid_types[123]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>102</td><td>practice_challenges</td><td class="mono">test_clean_full_name_invalid_types[[&#x27;Ali&#x27;]]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>103</td><td>practice_challenges</td><td class="mono">test_clean_full_name_invalid_values[&#x27;&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>104</td><td>practice_challenges</td><td class="mono">test_clean_full_name_invalid_values[&#x27;   &#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>105</td><td>practice_challenges</td><td class="mono">test_clean_full_name_invalid_values[&#x27;\t\n&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>106</td><td>practice_challenges</td><td class="mono">test_clean_full_name_normal[&#x27;   mUHAMMAD aLI   &#x27;-&#x27;Muhammad Ali&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>107</td><td>practice_challenges</td><td class="mono">test_clean_full_name_normal[&#x27;sara   khan&#x27;-&#x27;Sara Khan&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>108</td><td>practice_challenges</td><td class="mono">test_clean_full_name_normal[&#x27;AHMED&#x27;-&#x27;Ahmed&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>109</td><td>practice_challenges</td><td class="mono">test_create_student_list_boundary_cleans_and_keeps_order</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>110</td><td>practice_challenges</td><td class="mono">test_create_student_list_invalid_type</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>111</td><td>practice_challenges</td><td class="mono">test_create_student_list_invalid_values[()]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>112</td><td>practice_challenges</td><td class="mono">test_create_student_list_invalid_values[(&#x27;ali&#x27;, &#x27;ahmed&#x27;, &#x27;sara&#x27;, &#x27;ayesha&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>113</td><td>practice_challenges</td><td class="mono">test_create_student_list_invalid_values[(&#x27;ali&#x27;, &#x27;ahmed&#x27;, &#x27;sara&#x27;, &#x27;ayesha&#x27;, &#x27;hassan&#x27;, &#x27;extra&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>114</td><td>practice_challenges</td><td class="mono">test_create_student_list_invalid_values[(&#x27;a&#x27;, &#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>115</td><td>practice_challenges</td><td class="mono">test_create_student_list_invalid_values[(&#x27;a&#x27;, &#x27;A&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>116</td><td>practice_challenges</td><td class="mono">test_create_student_list_invalid_values[(&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;, &#x27; &#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>117</td><td>practice_challenges</td><td class="mono">test_create_student_list_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>118</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_boundary_ages[5]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>119</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_boundary_ages[100]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>120</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_invalid_type</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>121</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_invalid_values[(&#x27;&#x27;, 21, &#x27;Sahiwal&#x27;, &#x27;CS&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>122</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_invalid_values[(&#x27;Ali&#x27;, 4, &#x27;Sahiwal&#x27;, &#x27;CS&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>123</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_invalid_values[(&#x27;Ali&#x27;, 101, &#x27;Sahiwal&#x27;, &#x27;CS&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>124</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_invalid_values[(&#x27;Ali&#x27;, 21, &#x27; &#x27;, &#x27;CS&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>125</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_invalid_values[(&#x27;Ali&#x27;, 21, &#x27;Sahiwal&#x27;, &#x27;&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>126</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_invalid_values[(&#x27;Ali&#x27;, 21.5, &#x27;Sahiwal&#x27;, &#x27;CS&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>127</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_invalid_values[(&#x27;Ali&#x27;, True, &#x27;Sahiwal&#x27;, &#x27;CS&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>128</td><td>practice_challenges</td><td class="mono">test_create_student_tuple_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>129</td><td>practice_challenges</td><td class="mono">test_first_n_characters_boundary[&#x27;Hi&#x27;-4-&#x27;Hi&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>130</td><td>practice_challenges</td><td class="mono">test_first_n_characters_boundary[&#x27;abcd&#x27;-4-&#x27;abcd&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>131</td><td>practice_challenges</td><td class="mono">test_first_n_characters_boundary[&#x27;abcd&#x27;-0-&#x27;&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>132</td><td>practice_challenges</td><td class="mono">test_first_n_characters_boundary[&#x27;&#x27;-4-&#x27;&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>133</td><td>practice_challenges</td><td class="mono">test_first_n_characters_invalid_count[-1]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>134</td><td>practice_challenges</td><td class="mono">test_first_n_characters_invalid_count[2.5]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>135</td><td>practice_challenges</td><td class="mono">test_first_n_characters_invalid_count[True]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>136</td><td>practice_challenges</td><td class="mono">test_first_n_characters_invalid_count[&#x27;4&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>137</td><td>practice_challenges</td><td class="mono">test_first_n_characters_invalid_text</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>138</td><td>practice_challenges</td><td class="mono">test_first_n_characters_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>139</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_boundary[&#x27;03000000000&#x27;-&#x27;+92 300 0000000&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>140</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_boundary[&#x27; 0345 1234567 &#x27;-&#x27;+92 345 1234567&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>141</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_invalid_type</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>142</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_invalid_values[&#x27;&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>143</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_invalid_values[&#x27;abc&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>144</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_invalid_values[&#x27;0300123456&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>145</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_invalid_values[&#x27;030012345678&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>146</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_invalid_values[&#x27;02001234567&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>147</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_invalid_values[&#x27;922001234567&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>148</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_normal[&#x27;03001234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>149</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_normal[&#x27;0300-1234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>150</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_normal[&#x27;923001234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>151</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_normal[&#x27;+92 300 1234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>152</td><td>practice_challenges</td><td class="mono">test_format_pk_phone_normal[&#x27;00923001234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>153</td><td>practice_challenges</td><td class="mono">test_get_tuple_value_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>154</td><td>practice_challenges</td><td class="mono">test_get_tuple_value_invalid_index[4]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>155</td><td>practice_challenges</td><td class="mono">test_get_tuple_value_invalid_index[-5]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>156</td><td>practice_challenges</td><td class="mono">test_get_tuple_value_invalid_index[100]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>157</td><td>practice_challenges</td><td class="mono">test_get_tuple_value_invalid_types</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>158</td><td>practice_challenges</td><td class="mono">test_get_tuple_value_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>159</td><td>practice_challenges</td><td class="mono">test_list_operations_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="behaviour"><td>160</td><td>practice_challenges</td><td class="mono">test_list_operations_do_not_mutate_input</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>161</td><td>practice_challenges</td><td class="mono">test_list_operations_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="behaviour"><td>162</td><td>practice_challenges</td><td class="mono">test_main_runs_end_to_end</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>163</td><td>practice_challenges</td><td class="mono">test_marks_at_least_boundary[[80]-80-[80]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>164</td><td>practice_challenges</td><td class="mono">test_marks_at_least_boundary[[79]-80-[]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>165</td><td>practice_challenges</td><td class="mono">test_marks_at_least_boundary[[]-80-[]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>166</td><td>practice_challenges</td><td class="mono">test_marks_at_least_boundary[[100, 0]-0-[100, 0]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>167</td><td>practice_challenges</td><td class="mono">test_marks_at_least_boundary[[70, 90]-90-[90]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>168</td><td>practice_challenges</td><td class="mono">test_marks_at_least_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>169</td><td>practice_challenges</td><td class="mono">test_marks_at_least_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>170</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_boundary[0-0.0]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>171</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_boundary[1100-100.0]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>172</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_boundary[1-0.09090909090909091]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>173</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_invalid_types[&#x27;950&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>174</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_invalid_types[None]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>175</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_invalid_types[True]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>176</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_invalid_values[-1]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>177</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_invalid_values[1101]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>178</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_invalid_values[5000]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>179</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_normal[950-86.3636363636]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>180</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_normal[550-50.0]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>181</td><td>practice_challenges</td><td class="mono">test_percentage_out_of_1100_normal[880-80.0]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>182</td><td>practice_challenges</td><td class="mono">test_rectangle_area_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>183</td><td>practice_challenges</td><td class="mono">test_rectangle_area_invalid_types[&#x27;8&#x27;-5]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>184</td><td>practice_challenges</td><td class="mono">test_rectangle_area_invalid_types[8-None]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>185</td><td>practice_challenges</td><td class="mono">test_rectangle_area_invalid_types[True-5]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>186</td><td>practice_challenges</td><td class="mono">test_rectangle_area_invalid_types[[1]-2]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>187</td><td>practice_challenges</td><td class="mono">test_rectangle_area_invalid_values[-1-5]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>188</td><td>practice_challenges</td><td class="mono">test_rectangle_area_invalid_values[5--1]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>189</td><td>practice_challenges</td><td class="mono">test_rectangle_area_invalid_values[-2--2]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>190</td><td>practice_challenges</td><td class="mono">test_rectangle_area_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>191</td><td>practice_challenges</td><td class="mono">test_reverse_text_boundary[&#x27;&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>192</td><td>practice_challenges</td><td class="mono">test_reverse_text_boundary[&#x27;a&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>193</td><td>practice_challenges</td><td class="mono">test_reverse_text_boundary[&#x27;level&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>194</td><td>practice_challenges</td><td class="mono">test_reverse_text_boundary[&#x27;  &#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>195</td><td>practice_challenges</td><td class="mono">test_reverse_text_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>196</td><td>practice_challenges</td><td class="mono">test_reverse_text_normal[&#x27;Muhammad Ali&#x27;-&#x27;ilA dammahuM&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>197</td><td>practice_challenges</td><td class="mono">test_reverse_text_normal[&#x27;abc&#x27;-&#x27;cba&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>198</td><td>practice_challenges</td><td class="mono">test_shopping_bill_with_discount_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="behaviour"><td>199</td><td>practice_challenges</td><td class="mono">test_shopping_bill_with_discount_custom_rate</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>200</td><td>practice_challenges</td><td class="mono">test_shopping_bill_with_discount_invalid_types[&#x27;100&#x27;-0.1]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>201</td><td>practice_challenges</td><td class="mono">test_shopping_bill_with_discount_invalid_types[[100, &#x27;50&#x27;]-0.1]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>202</td><td>practice_challenges</td><td class="mono">test_shopping_bill_with_discount_invalid_types[[100]-&#x27;10%&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>203</td><td>practice_challenges</td><td class="mono">test_shopping_bill_with_discount_invalid_types[None-0.1]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>204</td><td>practice_challenges</td><td class="mono">test_shopping_bill_with_discount_invalid_values[[-1]-0.1]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>205</td><td>practice_challenges</td><td class="mono">test_shopping_bill_with_discount_invalid_values[[100]--0.1]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>206</td><td>practice_challenges</td><td class="mono">test_shopping_bill_with_discount_invalid_values[[100]-1.01]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>207</td><td>practice_challenges</td><td class="mono">test_shopping_bill_with_discount_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="behaviour"><td>208</td><td>practice_challenges</td><td class="mono">test_summarize_expenses_accepts_unpacked_list</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>209</td><td>practice_challenges</td><td class="mono">test_summarize_expenses_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>210</td><td>practice_challenges</td><td class="mono">test_summarize_expenses_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>211</td><td>practice_challenges</td><td class="mono">test_summarize_expenses_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>212</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_boundary[&#x27;a@b&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>213</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_boundary[&#x27;A@B.C&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>214</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_boundary[&#x27;first.last+tag@Sub.Domain.PK&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>215</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_invalid_type</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>216</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_invalid_values[&#x27;&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>217</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_invalid_values[&#x27;no-at-sign&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>218</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_invalid_values[&#x27;@domain.com&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>219</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_invalid_values[&#x27;user@&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>220</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_invalid_values[&#x27;a@b@c.com&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>221</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_invalid_values[&#x27;a b@c.com&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>222</td><td>practice_challenges</td><td class="mono">test_to_lowercase_email_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>223</td><td>practice_challenges</td><td class="mono">test_try_modify_tuple_boundary_single_item_and_original_unchanged</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>224</td><td>practice_challenges</td><td class="mono">test_try_modify_tuple_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>225</td><td>practice_challenges</td><td class="mono">test_try_modify_tuple_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="boundary"><td>226</td><td>practice_challenges</td><td class="mono">test_unpack_student_boundary_empty_values_allowed_by_unpacking</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>227</td><td>practice_challenges</td><td class="mono">test_unpack_student_invalid_length[()]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>228</td><td>practice_challenges</td><td class="mono">test_unpack_student_invalid_length[(&#x27;Ali&#x27;,)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>229</td><td>practice_challenges</td><td class="mono">test_unpack_student_invalid_length[(&#x27;a&#x27;, 1, &#x27;c&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>230</td><td>practice_challenges</td><td class="mono">test_unpack_student_invalid_length[(&#x27;a&#x27;, 1, &#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;)]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="invalid"><td>231</td><td>practice_challenges</td><td class="mono">test_unpack_student_invalid_type</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_practice_challenges.py" data-c="normal"><td>232</td><td>practice_challenges</td><td class="mono">test_unpack_student_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>233</td><td>strings_lists_tuples</td><td class="mono">test_calculate_average_boundary[[5]-5]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>234</td><td>strings_lists_tuples</td><td class="mono">test_calculate_average_boundary[[0, 0]-0]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>235</td><td>strings_lists_tuples</td><td class="mono">test_calculate_average_boundary[[-2, 2]-0]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>236</td><td>strings_lists_tuples</td><td class="mono">test_calculate_average_boundary[[1.5, 2.5]-2.0]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>237</td><td>strings_lists_tuples</td><td class="mono">test_calculate_average_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>238</td><td>strings_lists_tuples</td><td class="mono">test_calculate_average_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>239</td><td>strings_lists_tuples</td><td class="mono">test_clean_email_boundary[&#x27;&#x27;-&#x27;&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>240</td><td>strings_lists_tuples</td><td class="mono">test_clean_email_boundary[&#x27;a@b.c&#x27;-&#x27;a@b.c&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>241</td><td>strings_lists_tuples</td><td class="mono">test_clean_email_boundary[&#x27;MiXeD@Case.Org&#x27;-&#x27;mixed@case.org&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>242</td><td>strings_lists_tuples</td><td class="mono">test_clean_email_invalid[None]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>243</td><td>strings_lists_tuples</td><td class="mono">test_clean_email_invalid[5.5]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>244</td><td>strings_lists_tuples</td><td class="mono">test_clean_email_invalid[b&#x27;a@b.c&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>245</td><td>strings_lists_tuples</td><td class="mono">test_clean_email_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>246</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_boundary[&#x27;03000000000&#x27;-&#x27;+92 300 0000000&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>247</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_boundary[&#x27;03999999999&#x27;-&#x27;+92 399 9999999&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>248</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_boundary[&#x27;  0300-1234567  &#x27;-&#x27;+92 300 1234567&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>249</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_invalid_type[None]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>250</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_invalid_type[3001234567]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>251</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_invalid_values[&#x27;&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>252</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_invalid_values[&#x27;abc&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>253</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_invalid_values[&#x27;0300123456&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>254</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_invalid_values[&#x27;030012345678&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>255</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_invalid_values[&#x27;02001234567&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>256</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_invalid_values[&#x27;922001234567&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>257</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_invalid_values[&#x27;+1 202 555 0100&#x27;]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>258</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_normal[&#x27;03001234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>259</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_normal[&#x27;0300-1234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>260</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_normal[&#x27;0300 1234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>261</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_normal[&#x27;923001234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>262</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_normal[&#x27;+92 300 1234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>263</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_normal[&#x27;+92-300-1234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>264</td><td>strings_lists_tuples</td><td class="mono">test_clean_phone_number_normal[&#x27;00923001234567&#x27;]</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>265</td><td>strings_lists_tuples</td><td class="mono">test_clean_user_input_boundary[&#x27;&#x27;-&#x27;&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>266</td><td>strings_lists_tuples</td><td class="mono">test_clean_user_input_boundary[&#x27;   &#x27;-&#x27;&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>267</td><td>strings_lists_tuples</td><td class="mono">test_clean_user_input_boundary[&#x27;\t\nAli\n&#x27;-&#x27;Ali&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>268</td><td>strings_lists_tuples</td><td class="mono">test_clean_user_input_boundary[&#x27;A  B&#x27;-&#x27;A  B&#x27;]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>269</td><td>strings_lists_tuples</td><td class="mono">test_clean_user_input_invalid[None]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>270</td><td>strings_lists_tuples</td><td class="mono">test_clean_user_input_invalid[123]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>271</td><td>strings_lists_tuples</td><td class="mono">test_clean_user_input_invalid[[&#x27;Ali&#x27;]]</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>272</td><td>strings_lists_tuples</td><td class="mono">test_clean_user_input_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>273</td><td>strings_lists_tuples</td><td class="mono">test_filter_at_least_boundary[[80]-80-[80]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>274</td><td>strings_lists_tuples</td><td class="mono">test_filter_at_least_boundary[[79.99]-80-[]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>275</td><td>strings_lists_tuples</td><td class="mono">test_filter_at_least_boundary[[]-80-[]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>276</td><td>strings_lists_tuples</td><td class="mono">test_filter_at_least_boundary[[1, 2, 3]-0-[1, 2, 3]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>277</td><td>strings_lists_tuples</td><td class="mono">test_filter_at_least_boundary[[1, 2, 3]-99-[]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>278</td><td>strings_lists_tuples</td><td class="mono">test_filter_at_least_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>279</td><td>strings_lists_tuples</td><td class="mono">test_filter_at_least_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>280</td><td>strings_lists_tuples</td><td class="mono">test_format_record_row_boundary_long_name_not_truncated</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>281</td><td>strings_lists_tuples</td><td class="mono">test_format_record_row_invalid_format_spec_for_none</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>282</td><td>strings_lists_tuples</td><td class="mono">test_format_record_row_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>283</td><td>strings_lists_tuples</td><td class="mono">test_join_skills_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>284</td><td>strings_lists_tuples</td><td class="mono">test_join_skills_normal_and_boundary</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="behaviour"><td>285</td><td>strings_lists_tuples</td><td class="mono">test_main_runs_end_to_end</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>286</td><td>strings_lists_tuples</td><td class="mono">test_parse_skills_boundary[&#x27;&#x27;-[]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>287</td><td>strings_lists_tuples</td><td class="mono">test_parse_skills_boundary[&#x27;   &#x27;-[]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>288</td><td>strings_lists_tuples</td><td class="mono">test_parse_skills_boundary[&#x27;,&#x27;-[]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>289</td><td>strings_lists_tuples</td><td class="mono">test_parse_skills_boundary[&#x27;Python&#x27;-[&#x27;Python&#x27;]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>290</td><td>strings_lists_tuples</td><td class="mono">test_parse_skills_boundary[&#x27;a,,b&#x27;-[&#x27;a&#x27;, &#x27;b&#x27;]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>291</td><td>strings_lists_tuples</td><td class="mono">test_parse_skills_boundary[&#x27; a , b ,&#x27;-[&#x27;a&#x27;, &#x27;b&#x27;]]</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>292</td><td>strings_lists_tuples</td><td class="mono">test_parse_skills_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>293</td><td>strings_lists_tuples</td><td class="mono">test_parse_skills_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="boundary"><td>294</td><td>strings_lists_tuples</td><td class="mono">test_square_numbers_boundary</td><td><span class="b boundary">boundary</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="invalid"><td>295</td><td>strings_lists_tuples</td><td class="mono">test_square_numbers_invalid</td><td><span class="b invalid">invalid</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="normal"><td>296</td><td>strings_lists_tuples</td><td class="mono">test_square_numbers_normal</td><td><span class="b normal">normal</span></td><td class="ok">PASSED</td></tr>
+<tr data-f="test_strings_lists_tuples.py" data-c="behaviour"><td>297</td><td>strings_lists_tuples</td><td class="mono">test_string_immutability_and_tuple_immutability_concepts</td><td><span class="b behaviour">behaviour</span></td><td class="ok">PASSED</td></tr></tbody></table></div>
+<h2>Source code</h2><details><summary>01_functions_fundamentals.py (163 lines)</summary><pre>&quot;&quot;&quot;
+PSEB DEPLOY: Python, Django &amp; AI Bootcamp
+Lecture: Week 2 - Class 1 | Topic: Python Functions Fundamentals
+Author: Waleed Shehbaz (@waleedshehbazdev)
+Key concepts: functions, parameters, arguments, defaults, print vs return,
+scope, *args, **kwargs, validation, reusable function design.
+&quot;&quot;&quot;
+
+
+def print_banner() -&gt; None:
+    &quot;&quot;&quot;Display the bootcamp welcome banner.&quot;&quot;&quot;
+    print(&quot;=&quot; * 55)
+    print(&quot;       PSEB DEPLOY - PYTHON BOOTCAMP&quot;)
+    print(&quot;       Functions &amp; Programming Fundamentals&quot;)
+    print(&quot;=&quot; * 55)
+
+
+def build_greeting(name: str, city: str = &quot;Sahiwal&quot;) -&gt; str:
+    &quot;&quot;&quot;Build a welcome message. Args: name and optional city. Returns: message text.&quot;&quot;&quot;
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError(&quot;Name must be a non-empty string.&quot;)
+    return f&quot;Welcome {name.strip()}! Greetings from {city}.&quot;
+
+
+def greet_student(name: str, city: str = &quot;Sahiwal&quot;) -&gt; None:
+    &quot;&quot;&quot;Display a welcome message. Args: name and optional city. Returns: None.&quot;&quot;&quot;
+    print(build_greeting(name, city))
+
+
+def calculate_percentage(obtained_marks: float, total_marks: float = 1100.0) -&gt; float:
+    &quot;&quot;&quot;Calculate and return percentage. Args: obtained and total marks. Returns: percentage.&quot;&quot;&quot;
+    if total_marks &lt;= 0:
+        raise ValueError(&quot;Total marks must be greater than zero.&quot;)
+    if not 0 &lt;= obtained_marks &lt;= total_marks:
+        raise ValueError(&quot;Obtained marks must be within the valid range.&quot;)
+    return (obtained_marks / total_marks) * 100
+
+
+def get_grade(percentage: float) -&gt; str:
+    &quot;&quot;&quot;Return a grade for a percentage. Args: percentage. Returns: grade label.&quot;&quot;&quot;
+    if not 0 &lt;= percentage &lt;= 100:
+        raise ValueError(&quot;Percentage must be between 0 and 100.&quot;)
+    if percentage &gt;= 80:
+        return &quot;A-1&quot;
+    if percentage &gt;= 70:
+        return &quot;A&quot;
+    if percentage &gt;= 60:
+        return &quot;B&quot;
+    if percentage &gt;= 50:
+        return &quot;C&quot;
+    return &quot;F&quot;
+
+
+# Global scope: available throughout this module.
+campus_name = &quot;Sahiwal Campus&quot;
+
+
+def show_campus_information() -&gt; None:
+    &quot;&quot;&quot;Show global campus_name and a function-local classroom variable.&quot;&quot;&quot;
+    classroom = &quot;Python Lab&quot;  # Local scope: available only inside this function.
+    print(f&quot;Campus: {campus_name}&quot;)
+    print(f&quot;Classroom: {classroom}&quot;)
+
+
+def calculate_total_expenses(*amounts: float) -&gt; float:
+    &quot;&quot;&quot;Add any number of expenses. Args: variable expense amounts. Returns: total.&quot;&quot;&quot;
+    if any(amount &lt; 0 for amount in amounts):
+        raise ValueError(&quot;Expense amounts cannot be negative.&quot;)
+    return sum(amounts)
+
+
+def format_student_profile(student_id: int, name: str, **extra_details: object) -&gt; str:
+    &quot;&quot;&quot;Build a profile text. Args: ID, name, and extra keyword metadata. Returns: text.&quot;&quot;&quot;
+    if not isinstance(student_id, int) or isinstance(student_id, bool) or student_id &lt;= 0:
+        raise ValueError(&quot;Student ID must be a positive integer.&quot;)
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError(&quot;Name must be a non-empty string.&quot;)
+    lines = [f&quot;Student ID: {student_id}&quot;, f&quot;Name: {name}&quot;]
+    for key, value in extra_details.items():
+        lines.append(f&quot;{key.replace(&#x27;_&#x27;, &#x27; &#x27;).title()}: {value}&quot;)
+    return &quot;\n&quot;.join(lines)
+
+
+def register_student(student_id: int, name: str, **extra_details: object) -&gt; None:
+    &quot;&quot;&quot;Display a student profile. Args: ID, name, and extra keyword metadata. Returns: None.&quot;&quot;&quot;
+    print(format_student_profile(student_id, name, **extra_details))
+
+
+def apply_canteen_discount(bill_amount: float, is_student: bool = True) -&gt; float:
+    &quot;&quot;&quot;Return a PKR bill after a 10% student discount. Args: bill and student status.&quot;&quot;&quot;
+    if bill_amount &lt; 0:
+        raise ValueError(&quot;Bill amount cannot be negative.&quot;)
+    discount = bill_amount * 0.10 if is_student else 0.0
+    return bill_amount - discount
+
+
+def get_student_name() -&gt; str:
+    &quot;&quot;&quot;Return a sample student name. Returns: student name.&quot;&quot;&quot;
+    return &quot;Ahmed Khan&quot;
+
+
+def calculate_student_bill(price: float, quantity: int) -&gt; float:
+    &quot;&quot;&quot;Calculate item cost. Args: unit price and quantity. Returns: total in PKR.&quot;&quot;&quot;
+    if price &lt; 0 or quantity &lt; 0:
+        raise ValueError(&quot;Price and quantity cannot be negative.&quot;)
+    return price * quantity
+
+
+def format_student_bill(name: str, total: float) -&gt; str:
+    &quot;&quot;&quot;Build a bill text. Args: student name and total amount. Returns: text.&quot;&quot;&quot;
+    if total &lt; 0:
+        raise ValueError(&quot;Total bill cannot be negative.&quot;)
+    return f&quot;Student: {name}\nTotal Bill: PKR {total:,.2f}&quot;
+
+
+def display_student_bill(name: str, total: float) -&gt; None:
+    &quot;&quot;&quot;Print a student bill. Args: student name and total amount. Returns: None.&quot;&quot;&quot;
+    print(format_student_bill(name, total))
+
+
+def main() -&gt; None:
+    &quot;&quot;&quot;Run the functions lecture demonstrations.&quot;&quot;&quot;
+    print_banner()
+    print(&quot;\n--- Student Greetings ---&quot;)
+    greet_student(&quot;Ali&quot;)
+    greet_student(&quot;Ahmed&quot;, &quot;Lahore&quot;)
+
+    print(&quot;\n--- Matric / FSc Result ---&quot;)
+    marks = 950
+    percentage = calculate_percentage(marks)
+    print(f&quot;Obtained Marks: {marks}/1100&quot;)
+    print(f&quot;Percentage: {percentage:.2f}%&quot;)
+    print(f&quot;Grade: {get_grade(percentage)}&quot;)
+
+    print(&quot;\n--- print() vs return ---&quot;)
+    # print() displays a value; return sends a value back for reuse.
+    reusable_result = calculate_percentage(950)
+    print(f&quot;Returned value reused in another calculation: {get_grade(reusable_result)}&quot;)
+
+    print(&quot;\n--- Local vs Global Scope ---&quot;)
+    show_campus_information()
+
+    print(&quot;\n--- Student Monthly Expenses ---&quot;)
+    expenses = calculate_total_expenses(500, 2500, 1500, 300)
+    print(f&quot;Total Expenses: PKR {expenses:,.2f}&quot;)
+
+    print(&quot;\n--- Student Registration (**kwargs) ---&quot;)
+    register_student(101, &quot;Muhammad Ali&quot;, city=&quot;Sahiwal&quot;, course=&quot;Python&quot;, university=&quot;University of Sahiwal&quot;)
+
+    print(&quot;\n--- Campus Canteen Bill ---&quot;)
+    original_bill = 1200
+    final_bill = apply_canteen_discount(original_bill)
+    print(f&quot;Original: PKR {original_bill:,.2f}&quot;)
+    print(&quot;Student Discount: 10%&quot;)
+    print(f&quot;Final: PKR {final_bill:,.2f}&quot;)
+
+    print(&quot;\n--- Single Responsibility Function Design ---&quot;)
+    display_student_bill(get_student_name(), calculate_student_bill(250, 3))
+    print(&quot;\nFUNCTIONS LECTURE COMPLETED&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre></details><details><summary>02_strings_lists_tuples.py (208 lines)</summary><pre>&quot;&quot;&quot;
+PSEB DEPLOY: Python, Django &amp; AI Bootcamp
+Lecture: Week 2 - Class 1 | Topic: Strings, Lists &amp; Tuples
+Author: Waleed Shehbaz (@waleedshehbazdev)
+Key concepts: quotes, indexing, slicing, immutability, f-strings,
+string cleaning, split/join, lists, list methods, comprehension, tuples, unpacking.
+&quot;&quot;&quot;
+
+
+def _require_text(value: object) -&gt; str:
+    &quot;&quot;&quot;Raise TypeError unless value is a string; return it unchanged.&quot;&quot;&quot;
+    if not isinstance(value, str):
+        raise TypeError(&quot;Expected a string.&quot;)
+    return value
+
+
+def clean_user_input(raw_text: str) -&gt; str:
+    &quot;&quot;&quot;Trim surrounding whitespace. Args: raw text. Returns: cleaned text.&quot;&quot;&quot;
+    return _require_text(raw_text).strip()
+
+
+def clean_email(raw_email: str) -&gt; str:
+    &quot;&quot;&quot;Normalize an email. Args: raw email. Returns: lowercase trimmed email.&quot;&quot;&quot;
+    return _require_text(raw_email).strip().lower()
+
+
+def clean_phone_number(raw_phone: str) -&gt; str:
+    &quot;&quot;&quot;Format Pakistani mobile numbers. Args: local or 92-prefixed number. Returns: +92 format.&quot;&quot;&quot;
+    digits = &quot;&quot;.join(character for character in _require_text(raw_phone) if character.isdigit())
+    if digits.startswith(&quot;0092&quot;):
+        digits = digits[2:]
+    if digits.startswith(&quot;92&quot;) and len(digits) == 12:
+        local = digits[2:]
+    elif digits.startswith(&quot;03&quot;) and len(digits) == 11:
+        local = digits[1:]
+    else:
+        raise ValueError(&quot;Enter a valid Pakistani mobile number.&quot;)
+    if len(local) != 10 or not local.startswith(&quot;3&quot;):
+        raise ValueError(&quot;Enter a valid Pakistani mobile number.&quot;)
+    return f&quot;+92 {local[:3]} {local[3:]}&quot;
+
+
+def parse_skills(csv_skills: str) -&gt; list[str]:
+    &quot;&quot;&quot;Split a comma-separated string into trimmed skills, ignoring empty items.&quot;&quot;&quot;
+    parts = (skill.strip() for skill in _require_text(csv_skills).split(&quot;,&quot;))
+    return [skill for skill in parts if skill]
+
+
+def join_skills(skills: list[str], separator: str = &quot; | &quot;) -&gt; str:
+    &quot;&quot;&quot;Join skills with a separator. Returns an empty string for an empty list.&quot;&quot;&quot;
+    return separator.join(skills)
+
+
+def calculate_average(values: list[float]) -&gt; float:
+    &quot;&quot;&quot;Return the arithmetic mean. Raises ValueError for an empty list.&quot;&quot;&quot;
+    if not values:
+        raise ValueError(&quot;Cannot average an empty list.&quot;)
+    return sum(values) / len(values)
+
+
+def filter_at_least(values: list[float], threshold: float = 80) -&gt; list[float]:
+    &quot;&quot;&quot;Return values greater than or equal to threshold (list comprehension).&quot;&quot;&quot;
+    return [value for value in values if value &gt;= threshold]
+
+
+def square_numbers(numbers: list[float]) -&gt; list[float]:
+    &quot;&quot;&quot;Return the square of each number (list comprehension).&quot;&quot;&quot;
+    return [number ** 2 for number in numbers]
+
+
+def format_record_row(name: str, marks: int, city: str) -&gt; str:
+    &quot;&quot;&quot;Format one (name, marks, city) tuple as an aligned table row.&quot;&quot;&quot;
+    return f&quot;Name: {name:&lt;10} | Marks: {marks:&lt;4} | City: {city}&quot;
+
+
+def main() -&gt; None:
+    &quot;&quot;&quot;Run the strings, lists, and tuples lecture demonstrations.&quot;&quot;&quot;
+    print(&quot;=&quot; * 55)
+    print(&quot;             PYTHON STRINGS&quot;)
+    print(&quot;=&quot; * 55)
+
+    single_quotes = &#x27;Ali&#x27;
+    double_quotes = &quot;Python Programming&quot;
+    multi_line = &quot;&quot;&quot;Welcome to PSEB DEPLOY.
+Today we are learning Python fundamentals.
+Our campus is in Sahiwal.&quot;&quot;&quot;
+    print(single_quotes)
+    print(double_quotes)
+    print(multi_line)
+
+    print(&quot;\n--- String Indexing ---&quot;)
+    language = &quot;Python&quot;
+    print(&quot;First character:&quot;, language[0])
+    print(&quot;Last character:&quot;, language[-1])
+    # P  y  t  h  o  n
+    # 0  1  2  3  4  5
+    #-6 -5 -4 -3 -2 -1
+
+    print(&quot;\n--- String Slicing ---&quot;)
+    course = &quot;Programming&quot;
+    print(&quot;First four:&quot;, course[:4])
+    print(&quot;From index four:&quot;, course[4:])
+    print(&quot;Every second:&quot;, course[::2])
+    print(&quot;Reversed:&quot;, course[::-1])
+
+    print(&quot;\n--- String Immutability ---&quot;)
+    city = &quot;Sahiwal&quot;
+    # city[0] = &quot;X&quot;  # Uncomment to see TypeError: strings cannot be changed in place.
+    updated_city = &quot;X&quot; + city[1:]  # Build a new string instead.
+    print(&quot;Original:&quot;, city)
+    print(&quot;New string:&quot;, updated_city)
+
+    print(&quot;\n--- Formatted Strings ---&quot;)
+    student = &quot;Muhammad Ali&quot;
+    obtained_marks = 950
+    total_marks = 1100
+    percentage = obtained_marks / total_marks
+    print(f&quot;{&#x27;Student Name&#x27;:&lt;20}: {student}&quot;)
+    print(f&quot;{&#x27;Obtained Marks&#x27;:&lt;20}: {obtained_marks:,.2f}&quot;)
+    print(f&quot;{&#x27;Total Marks&#x27;:&lt;20}: {total_marks:,.2f}&quot;)
+    print(f&quot;{&#x27;Percentage&#x27;:&lt;20}: {percentage:.1%}&quot;)
+
+    print(&quot;\n--- Defensive Input Cleaning ---&quot;)
+    raw_name = &quot;   mUHAMMAD aLI   &quot;
+    print(&quot;Original:&quot;, repr(raw_name))
+    print(&quot;Clean title:&quot;, raw_name.strip().title())
+    print(&quot;Clean email:&quot;, clean_email(&quot;  STUDENT@GMAIL.COM  &quot;))
+    print(&quot;Phone:&quot;, clean_phone_number(&quot;0300-1234567&quot;))
+    print(&quot;Phone with country code:&quot;, clean_phone_number(&quot;923001234567&quot;))
+
+    print(&quot;\n--- split() and join() ---&quot;)
+    csv_skills = &quot;Python, Django, HTML, CSS, JavaScript&quot;
+    skills = parse_skills(csv_skills)
+    print(&quot;List:&quot;, skills)
+    print(&quot;Joined:&quot;, join_skills(skills))
+
+    print(&quot;\n&quot; + &quot;=&quot; * 55)
+    print(&quot;             PYTHON LISTS&quot;)
+    print(&quot;=&quot; * 55)
+    students = [&quot;Ali&quot;, &quot;Ahmed&quot;, &quot;Sara&quot;, &quot;Ayesha&quot;]
+    print(&quot;Students:&quot;, students)
+    print(&quot;First:&quot;, students[0], &quot;| Last:&quot;, students[-1])
+    students[1] = &quot;Usman&quot;
+    students.append(&quot;Hassan&quot;)
+    students.insert(1, &quot;Fatima&quot;)
+    print(&quot;After update, append, insert:&quot;, students)
+    students.remove(&quot;Sara&quot;)
+    removed = students.pop()
+    print(&quot;Removed with pop:&quot;, removed)
+    print(&quot;Remaining:&quot;, students, &quot;| Count:&quot;, len(students))
+
+    print(&quot;\n--- List Slicing and Looping ---&quot;)
+    marks = [85, 90, 78, 92, 88]
+    print(&quot;First three:&quot;, marks[:3])
+    print(&quot;Last two:&quot;, marks[-2:])
+    for index, mark in enumerate(marks, start=1):
+        print(f&quot;Student {index}: {mark}&quot;)
+
+    print(&quot;\n--- List Comprehension ---&quot;)
+    numbers = [1, 2, 3, 4, 5, 6]
+    squares = square_numbers(numbers)
+    high_marks = filter_at_least(marks, 80)
+    print(&quot;Squares:&quot;, squares)
+    print(&quot;Marks &gt;= 80:&quot;, high_marks)
+
+    print(&quot;\n--- Student Marks Example ---&quot;)
+    student_marks = [750, 820, 900, 670, 950]
+    print(&quot;Total:&quot;, f&quot;{sum(student_marks):,}&quot;)
+    print(&quot;Average:&quot;, f&quot;{calculate_average(student_marks):.2f}&quot;)
+    student_marks.sort()
+    print(&quot;Sorted marks:&quot;, student_marks)
+
+    print(&quot;\n&quot; + &quot;=&quot; * 55)
+    print(&quot;             PYTHON TUPLES&quot;)
+    print(&quot;=&quot; * 55)
+    profile = (&quot;Ali&quot;, 21, &quot;Sahiwal&quot;, &quot;Computer Science&quot;)
+    print(&quot;Profile:&quot;, profile)
+    print(&quot;Name:&quot;, profile[0], &quot;| Age:&quot;, profile[1], &quot;| City:&quot;, profile[2])
+    one_item_tuple = (&quot;Python&quot;,)  # A comma makes this a tuple.
+    print(&quot;Single-item tuple:&quot;, one_item_tuple)
+
+    print(&quot;\n--- Tuple Unpacking ---&quot;)
+    student_record = (&quot;Ahmed&quot;, 22, &quot;Sahiwal&quot;)
+    name, age, student_city = student_record
+    print(f&quot;Name: {name} | Age: {age} | City: {student_city}&quot;)
+
+    print(&quot;\n--- List vs Tuple ---&quot;)
+    course_list = [&quot;Python&quot;, &quot;Django&quot;, &quot;AI&quot;]
+    course_list[0] = &quot;Advanced Python&quot;  # Lists are mutable.
+    course_tuple = (&quot;Python&quot;, &quot;Django&quot;, &quot;AI&quot;)  # Tuples are immutable.
+    print(&quot;Updated list:&quot;, course_list)
+    print(&quot;Tuple:&quot;, course_tuple)
+    # course_tuple[0] = &quot;Advanced Python&quot;  # Uncomment to see TypeError.
+
+    print(&quot;\n--- Student Records: List of Tuples ---&quot;)
+    student_records = [
+        (&quot;Ali&quot;, 850, &quot;Sahiwal&quot;),
+        (&quot;Sara&quot;, 920, &quot;Lahore&quot;),
+        (&quot;Ahmed&quot;, 780, &quot;Multan&quot;),
+    ]
+    for record_name, record_marks, record_city in student_records:
+        print(format_record_row(record_name, record_marks, record_city))
+
+    print(&quot;\nSTRINGS, LISTS &amp; TUPLES LECTURE COMPLETED&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre></details><details><summary>03_practice_challenges.py (330 lines)</summary><pre>&quot;&quot;&quot;
+PSEB DEPLOY: Python, Django &amp; AI Bootcamp
+Week 2 - Class 1 | Student Practice Challenges (Functions, Strings, Lists, Tuples)
+
+Every challenge from the README is implemented as a small, pure, testable
+function (no input()/print() inside the logic). main() only demonstrates them.
+
+Challenge map
+-------------
+Functions : F1 rectangle_area, F2 percentage_out_of_1100,
+            F3 shopping_bill_with_discount, F4 summarize_expenses (*args),
+            F5 build_student_profile (**kwargs)
+Strings   : S1 clean_full_name, S2 to_lowercase_email,
+            S3 first_n_characters, S4 reverse_text,
+            S5 format_pk_phone (see clean_phone_number in 02_strings_lists_tuples.py)
+Lists     : L1 create_student_list, L2 add_name / update_name / remove_name,
+            L3 calculate_average, L4 marks_at_least
+Tuples    : T1 create_student_tuple, T2 get_tuple_value, T3 unpack_student,
+            T4 try_modify_tuple, T5 add_student_record
+&quot;&quot;&quot;
+
+TOTAL_MARKS = 1100
+STUDENT_DISCOUNT_RATE = 0.10
+
+
+# --------------------------------------------------------------------------
+# Shared validation helpers
+# --------------------------------------------------------------------------
+def _require_number(value: object, label: str) -&gt; float:
+    &quot;&quot;&quot;Return value if it is an int/float (bool rejected), else raise TypeError.&quot;&quot;&quot;
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(f&quot;{label} must be a number.&quot;)
+    return value
+
+
+def _require_text(value: object, label: str = &quot;Value&quot;) -&gt; str:
+    &quot;&quot;&quot;Return value if it is a string, else raise TypeError.&quot;&quot;&quot;
+    if not isinstance(value, str):
+        raise TypeError(f&quot;{label} must be a string.&quot;)
+    return value
+
+
+# --------------------------------------------------------------------------
+# FUNCTIONS
+# --------------------------------------------------------------------------
+def rectangle_area(length: float, width: float) -&gt; float:
+    &quot;&quot;&quot;F1: Return the area of a rectangle. Sides must be numbers &gt;= 0.&quot;&quot;&quot;
+    _require_number(length, &quot;Length&quot;)
+    _require_number(width, &quot;Width&quot;)
+    if length &lt; 0 or width &lt; 0:
+        raise ValueError(&quot;Length and width cannot be negative.&quot;)
+    return length * width
+
+
+def percentage_out_of_1100(obtained_marks: float) -&gt; float:
+    &quot;&quot;&quot;F2: Return a student&#x27;s percentage out of 1100 marks.&quot;&quot;&quot;
+    _require_number(obtained_marks, &quot;Obtained marks&quot;)
+    if not 0 &lt;= obtained_marks &lt;= TOTAL_MARKS:
+        raise ValueError(f&quot;Obtained marks must be between 0 and {TOTAL_MARKS}.&quot;)
+    return obtained_marks / TOTAL_MARKS * 100
+
+
+def shopping_bill_with_discount(
+    prices: list[float], discount_rate: float = STUDENT_DISCOUNT_RATE
+) -&gt; dict[str, float]:
+    &quot;&quot;&quot;F3: Total a shopping basket and apply a discount (default 10%).
+
+    Returns a dict with subtotal, discount and total (all in PKR).
+    &quot;&quot;&quot;
+    if not isinstance(prices, (list, tuple)):
+        raise TypeError(&quot;Prices must be a list or tuple of numbers.&quot;)
+    for price in prices:
+        _require_number(price, &quot;Each price&quot;)
+        if price &lt; 0:
+            raise ValueError(&quot;Prices cannot be negative.&quot;)
+    _require_number(discount_rate, &quot;Discount rate&quot;)
+    if not 0 &lt;= discount_rate &lt;= 1:
+        raise ValueError(&quot;Discount rate must be between 0 and 1.&quot;)
+    subtotal = sum(prices)
+    discount = subtotal * discount_rate
+    return {&quot;subtotal&quot;: subtotal, &quot;discount&quot;: discount, &quot;total&quot;: subtotal - discount}
+
+
+def summarize_expenses(*amounts: float) -&gt; dict[str, float]:
+    &quot;&quot;&quot;F4: Accept any number of expenses (*args) and summarize them.
+
+    Returns count, total, average, highest. With no amounts everything is 0.
+    &quot;&quot;&quot;
+    for amount in amounts:
+        _require_number(amount, &quot;Each expense&quot;)
+        if amount &lt; 0:
+            raise ValueError(&quot;Expense amounts cannot be negative.&quot;)
+    if not amounts:
+        return {&quot;count&quot;: 0, &quot;total&quot;: 0, &quot;average&quot;: 0, &quot;highest&quot;: 0}
+    total = sum(amounts)
+    return {
+        &quot;count&quot;: len(amounts),
+        &quot;total&quot;: total,
+        &quot;average&quot;: total / len(amounts),
+        &quot;highest&quot;: max(amounts),
+    }
+
+
+def build_student_profile(student_id: int, name: str, **details: object) -&gt; dict[str, object]:
+    &quot;&quot;&quot;F5: Build a student profile dict; extra keyword details (**kwargs) are merged in.&quot;&quot;&quot;
+    if isinstance(student_id, bool) or not isinstance(student_id, int) or student_id &lt;= 0:
+        raise ValueError(&quot;Student ID must be a positive integer.&quot;)
+    _require_text(name, &quot;Name&quot;)
+    if not name.strip():
+        raise ValueError(&quot;Name cannot be empty.&quot;)
+    return {&quot;student_id&quot;: student_id, &quot;name&quot;: name.strip(), **details}
+
+
+# --------------------------------------------------------------------------
+# STRINGS
+# --------------------------------------------------------------------------
+def clean_full_name(raw_name: str) -&gt; str:
+    &quot;&quot;&quot;S1: Remove surrounding and repeated inner spaces; return Title Case.&quot;&quot;&quot;
+    _require_text(raw_name, &quot;Name&quot;)
+    cleaned = &quot; &quot;.join(raw_name.split())
+    if not cleaned:
+        raise ValueError(&quot;Name cannot be empty.&quot;)
+    return cleaned.title()
+
+
+def to_lowercase_email(raw_email: str) -&gt; str:
+    &quot;&quot;&quot;S2: Trim and lowercase an email address. Must contain exactly one &#x27;@&#x27;.&quot;&quot;&quot;
+    _require_text(raw_email, &quot;Email&quot;)
+    email = raw_email.strip().lower()
+    local, separator, domain = email.partition(&quot;@&quot;)
+    if not separator or not local or not domain or &quot;@&quot; in domain or &quot; &quot; in email:
+        raise ValueError(&quot;Enter a valid email address.&quot;)
+    return email
+
+
+def first_n_characters(text: str, count: int = 4) -&gt; str:
+    &quot;&quot;&quot;S3: Return the first `count` characters (default 4) using slicing.&quot;&quot;&quot;
+    _require_text(text, &quot;Text&quot;)
+    if isinstance(count, bool) or not isinstance(count, int) or count &lt; 0:
+        raise ValueError(&quot;Count must be a non-negative integer.&quot;)
+    return text[:count]
+
+
+def reverse_text(text: str) -&gt; str:
+    &quot;&quot;&quot;S4: Reverse a string (e.g. a student&#x27;s name) with slicing.&quot;&quot;&quot;
+    return _require_text(text, &quot;Text&quot;)[::-1]
+
+
+def format_pk_phone(raw_phone: str) -&gt; str:
+    &quot;&quot;&quot;S5: Format a Pakistani mobile number as &#x27;+92 300 1234567&#x27;.
+
+    Accepts 03001234567, 0300-1234567, 923001234567, +92 300 1234567, 0092....
+    &quot;&quot;&quot;
+    digits = &quot;&quot;.join(ch for ch in _require_text(raw_phone, &quot;Phone&quot;) if ch.isdigit())
+    if digits.startswith(&quot;0092&quot;):
+        digits = digits[2:]
+    if digits.startswith(&quot;92&quot;) and len(digits) == 12:
+        local = digits[2:]
+    elif digits.startswith(&quot;03&quot;) and len(digits) == 11:
+        local = digits[1:]
+    else:
+        raise ValueError(&quot;Enter a valid Pakistani mobile number.&quot;)
+    if not local.startswith(&quot;3&quot;):
+        raise ValueError(&quot;Enter a valid Pakistani mobile number.&quot;)
+    return f&quot;+92 {local[:3]} {local[3:]}&quot;
+
+
+# --------------------------------------------------------------------------
+# LISTS (functions return NEW lists, so the caller&#x27;s list is never surprised)
+# --------------------------------------------------------------------------
+def create_student_list(*names: str) -&gt; list[str]:
+    &quot;&quot;&quot;L1: Create a list of exactly five unique, non-empty student names.&quot;&quot;&quot;
+    if len(names) != 5:
+        raise ValueError(&quot;Provide exactly five student names.&quot;)
+    cleaned = [clean_full_name(name) for name in names]
+    if len(set(cleaned)) != len(cleaned):
+        raise ValueError(&quot;Student names must be unique.&quot;)
+    return cleaned
+
+
+def add_name(names: list[str], new_name: str) -&gt; list[str]:
+    &quot;&quot;&quot;L2 (add): Return a copy of names with new_name appended.&quot;&quot;&quot;
+    return [*names, clean_full_name(new_name)]
+
+
+def update_name(names: list[str], index: int, new_name: str) -&gt; list[str]:
+    &quot;&quot;&quot;L2 (update): Return a copy with names[index] replaced.&quot;&quot;&quot;
+    if isinstance(index, bool) or not isinstance(index, int):
+        raise TypeError(&quot;Index must be an integer.&quot;)
+    if not -len(names) &lt;= index &lt; len(names):
+        raise IndexError(&quot;Index out of range.&quot;)
+    updated = list(names)
+    updated[index] = clean_full_name(new_name)
+    return updated
+
+
+def remove_name(names: list[str], name: str) -&gt; list[str]:
+    &quot;&quot;&quot;L2 (remove): Return a copy without the first occurrence of name.&quot;&quot;&quot;
+    if name not in names:
+        raise ValueError(f&quot;{name!r} is not in the list.&quot;)
+    updated = list(names)
+    updated.remove(name)
+    return updated
+
+
+def calculate_average(marks: list[float]) -&gt; float:
+    &quot;&quot;&quot;L3: Average of examination marks (0-100 each); needs at least one mark.&quot;&quot;&quot;
+    if not marks:
+        raise ValueError(&quot;Provide at least one mark.&quot;)
+    for mark in marks:
+        _require_number(mark, &quot;Each mark&quot;)
+        if not 0 &lt;= mark &lt;= 100:
+            raise ValueError(&quot;Each mark must be between 0 and 100.&quot;)
+    return sum(marks) / len(marks)
+
+
+def marks_at_least(marks: list[float], threshold: float = 80) -&gt; list[float]:
+    &quot;&quot;&quot;L4: Return marks greater than or equal to threshold, original order kept.&quot;&quot;&quot;
+    for mark in marks:
+        _require_number(mark, &quot;Each mark&quot;)
+    _require_number(threshold, &quot;Threshold&quot;)
+    return [mark for mark in marks if mark &gt;= threshold]
+
+
+# --------------------------------------------------------------------------
+# TUPLES
+# --------------------------------------------------------------------------
+def create_student_tuple(name: str, age: int, city: str, course: str) -&gt; tuple:
+    &quot;&quot;&quot;T1: Create an immutable (name, age, city, course) record.&quot;&quot;&quot;
+    for label, value in ((&quot;Name&quot;, name), (&quot;City&quot;, city), (&quot;Course&quot;, course)):
+        _require_text(value, label)
+        if not value.strip():
+            raise ValueError(f&quot;{label} cannot be empty.&quot;)
+    if isinstance(age, bool) or not isinstance(age, int) or not 5 &lt;= age &lt;= 100:
+        raise ValueError(&quot;Age must be an integer between 5 and 100.&quot;)
+    return (name.strip(), age, city.strip(), course.strip())
+
+
+def get_tuple_value(record: tuple, index: int) -&gt; object:
+    &quot;&quot;&quot;T2: Access a tuple value by index (negative indexes allowed).&quot;&quot;&quot;
+    if not isinstance(record, tuple):
+        raise TypeError(&quot;Record must be a tuple.&quot;)
+    if isinstance(index, bool) or not isinstance(index, int):
+        raise TypeError(&quot;Index must be an integer.&quot;)
+    if not -len(record) &lt;= index &lt; len(record):
+        raise IndexError(&quot;Index out of range.&quot;)
+    return record[index]
+
+
+def unpack_student(record: tuple) -&gt; dict[str, object]:
+    &quot;&quot;&quot;T3: Unpack a 4-item student tuple into named variables, return as a dict.&quot;&quot;&quot;
+    if not isinstance(record, tuple):
+        raise TypeError(&quot;Record must be a tuple.&quot;)
+    name, age, city, course = record  # ValueError automatically if length != 4
+    return {&quot;name&quot;: name, &quot;age&quot;: age, &quot;city&quot;: city, &quot;course&quot;: course}
+
+
+def try_modify_tuple(record: tuple) -&gt; str:
+    &quot;&quot;&quot;T4: Try to change a tuple item and return the TypeError message produced.
+
+    Why it fails: tuples are immutable, so item assignment is not supported.
+    &quot;&quot;&quot;
+    if not isinstance(record, tuple):
+        raise TypeError(&quot;Record must be a tuple.&quot;)
+    if not record:
+        raise ValueError(&quot;Tuple is empty; there is nothing to modify.&quot;)
+    try:
+        record[0] = &quot;changed&quot;  # type: ignore[index]
+    except TypeError as error:
+        return str(error)
+    raise AssertionError(&quot;Tuples should never be modifiable.&quot;)  # pragma: no cover
+
+
+def add_student_record(
+    records: list[tuple], name: str, marks: int, city: str
+) -&gt; list[tuple]:
+    &quot;&quot;&quot;T5: Return a new list of (name, marks, city) tuples with one more record.&quot;&quot;&quot;
+    _require_text(name, &quot;Name&quot;)
+    _require_text(city, &quot;City&quot;)
+    if not name.strip() or not city.strip():
+        raise ValueError(&quot;Name and city cannot be empty.&quot;)
+    if isinstance(marks, bool) or not isinstance(marks, int) or not 0 &lt;= marks &lt;= TOTAL_MARKS:
+        raise ValueError(f&quot;Marks must be an integer between 0 and {TOTAL_MARKS}.&quot;)
+    return [*records, (name.strip(), marks, city.strip())]
+
+
+# --------------------------------------------------------------------------
+# Demonstration
+# --------------------------------------------------------------------------
+def main() -&gt; None:
+    &quot;&quot;&quot;Demonstrate every challenge.&quot;&quot;&quot;
+    print(&quot;=== FUNCTIONS ===&quot;)
+    print(&quot;F1 Rectangle area 8 x 5 :&quot;, rectangle_area(8, 5))
+    print(f&quot;F2 950/1100 percentage  : {percentage_out_of_1100(950):.2f}%&quot;)
+    print(&quot;F3 Bill [500, 250, 250] :&quot;, shopping_bill_with_discount([500, 250, 250]))
+    print(&quot;F4 Expenses             :&quot;, summarize_expenses(500, 2500, 1500, 300))
+    print(&quot;F5 Profile              :&quot;, build_student_profile(101, &quot;Ali&quot;, city=&quot;Sahiwal&quot;))
+
+    print(&quot;\n=== STRINGS ===&quot;)
+    print(&quot;S1 Clean name :&quot;, repr(clean_full_name(&quot;   mUHAMMAD    aLI  &quot;)))
+    print(&quot;S2 Email      :&quot;, to_lowercase_email(&quot;  Student@Gmail.COM &quot;))
+    print(&quot;S3 First four :&quot;, first_n_characters(&quot;Programming&quot;))
+    print(&quot;S4 Reversed   :&quot;, reverse_text(&quot;Muhammad Ali&quot;))
+    print(&quot;S5 Phone      :&quot;, format_pk_phone(&quot;0300-1234567&quot;))
+
+    print(&quot;\n=== LISTS ===&quot;)
+    names = create_student_list(&quot;Ali&quot;, &quot;Ahmed&quot;, &quot;Sara&quot;, &quot;Ayesha&quot;, &quot;Hassan&quot;)
+    print(&quot;L1 Created :&quot;, names)
+    names = add_name(names, &quot;Fatima&quot;)
+    names = update_name(names, 1, &quot;Usman&quot;)
+    names = remove_name(names, &quot;Sara&quot;)
+    print(&quot;L2 Edited  :&quot;, names)
+    exam_marks = [85, 90, 78, 92, 88]
+    print(&quot;L3 Average :&quot;, calculate_average(exam_marks))
+    print(&quot;L4 &gt;= 80   :&quot;, marks_at_least(exam_marks))
+
+    print(&quot;\n=== TUPLES ===&quot;)
+    student = create_student_tuple(&quot;Ali&quot;, 21, &quot;Sahiwal&quot;, &quot;Computer Science&quot;)
+    print(&quot;T1 Created  :&quot;, student)
+    print(&quot;T2 Index 2  :&quot;, get_tuple_value(student, 2))
+    print(&quot;T3 Unpacked :&quot;, unpack_student(student))
+    print(&quot;T4 Modify   :&quot;, try_modify_tuple(student))
+    records = add_student_record([(&quot;Ali&quot;, 850, &quot;Sahiwal&quot;)], &quot;Sara&quot;, 920, &quot;Lahore&quot;)
+    print(&quot;T5 Records  :&quot;, records)
+
+    print(&quot;\nPRACTICE CHALLENGES COMPLETED&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</pre></details>
+</main><script>
+const q=document.getElementById('q'),f=document.getElementById('f'),c=document.getElementById('c'),n=document.getElementById('n'),rs=[...document.querySelectorAll('#tb tr')];
+function go(){const s=q.value.toLowerCase();let k=0;rs.forEach(r=>{const ok=(!f.value||r.dataset.f===f.value)&&(!c.value||r.dataset.c===c.value)&&r.textContent.toLowerCase().includes(s);r.style.display=ok?'':'none';if(ok)k++});n.textContent=k+' shown'}
+[q,f,c].forEach(e=>e.addEventListener('input',go));go();
+</script></body></html>
